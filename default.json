@@ -3,7 +3,7 @@
   "description": [
     "Shared Renovate preset for agntn libraries.",
     "Pins every dependency except peer ranges, waits three days after an npm release, batches patches and minors into one Monday morning PR each in Europe/Warsaw, automerges patches after CI, and holds majors on the Dependency Dashboard. Security fixes skip the window.",
-    "Host SDKs stay grouped: @oh-my-pi/* and @earendil-works/*."
+    "Host SDKs stay grouped: @oh-my-pi/* and @earendil-works/*. Docus and its Nuxt stack share one PR for manual review."
   ],
   "extends": [
     "config:best-practices",
@@ -57,6 +57,22 @@
       "description": "Keep Earendil Pi packages in one PR",
       "matchPackageNames": ["@earendil-works/**"],
       "groupName": "earendil-works",
+      "automerge": false
+    },
+    {
+      "description": "Build the docs before merging Docus and its modules together",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": [
+        "docus",
+        "@nuxt/content",
+        "@nuxt/ui",
+        "nuxt-og-image",
+        "@nuxtjs/mcp-toolkit",
+        "shiki"
+      ],
+      "groupName": "docus",
+      "separateMinorPatch": false,
+      "separateMajorMinor": false,
       "automerge": false
     },
     {
